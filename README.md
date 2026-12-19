@@ -3,7 +3,11 @@
 This is a template repo of a root Terraform module. To remind, the root module
 is one that creates resources, not to be used by other Terraform modules.
 
-The repository created from this template comes with a Terraform CI/CD configuration.
+The repository created from this template has no CI/CD workflows of its own. It adds callers of
+[infrahouse/workflows](https://github.com/infrahouse/workflows)' `terraform-root-ci.yml` and
+`terraform-root-cd.yml`, whose README has the callers and what a calling repository must have: CI plans a pull
+request and stores the plan, and CD applies exactly that plan after the merge. They run this repository's `make`
+targets: `bootstrap`, `lint`, `plan` and `apply`.
 
 The CI/CD will need several AWS resources such as an S3 bucket for the Terraform state,
 a DynamoDB table for the state locks and a few IAM roles. All the resources are compiled 
