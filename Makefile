@@ -37,8 +37,7 @@ bootstrap-ci:  ## Build environment for CI
 
 .PHONY: lint
 lint:  ## Check code style
-	yamllint \
-		.github/workflows
+	yamllint .
 	terraform fmt -check -recursive
 
 
